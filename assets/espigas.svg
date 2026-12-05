@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 132" fill="none" stroke="#927443" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <g id="ear">
+      <path d="M0 0C1-13 1-34 0-55M0-8Q-8-11-9-22Q-2-19 0-12M1-16Q8-20 9-30Q3-28 1-21M1-24Q-6-27-7-38Q0-34 1-29M1-32Q7-36 7-46Q2-42 1-37M0-40Q-5-44-5-52Q0-49 0-44M0-49Q3-54 2-62Q-1-57 0-49"/>
+      <path d="M-9-22l-4-9m22 1 3-9M-7-38l-3-9m17 1 2-8m-14 2-2-8m9-2 1-7" stroke-width=".65"/>
+    </g>
+  </defs>
+  <path d="M15 122Q83 98 124 59M22 121Q82 104 153 80M25 118Q55 96 72 66M37 113Q73 77 85 45M56 106Q101 90 112 72M53 106Q71 86 71 77Q60 84 53 106ZM89 92Q109 76 119 76Q109 85 89 92Z"/>
+  <use href="#ear" transform="translate(120 62) rotate(45) scale(.89)"/>
+  <use href="#ear" transform="translate(150 81) rotate(68) scale(.65)"/>
+  <use href="#ear" transform="translate(83 48) rotate(22) scale(.68)"/>
+  <use href="#ear" transform="translate(72 67) rotate(6) scale(.5)"/>
+  <path d="M19 124q12-8 17-3m-8 1q-6 5-12 6" stroke-width=".8"/>
+</svg>
