@@ -65,8 +65,8 @@ blockquote { font-size: clamp(1.8rem,4vw,3.6rem); line-height: 1.2; letter-spaci
 .program { display:grid; gap:35px; background:#193943; color:#faf4e8 }
 .section h2 { font-size:clamp(2.65rem,6vw,5.3rem); line-height:1.02; letter-spacing:-.055em }
 .section h2 em { font-weight:400 }
-.program h2,.wardrobe h2,.reply h2 { margin:17px 0 }
-.program-head .arrival,.reply-note { font: .85rem/1.55 var(--sans) }
+.program h2,.wardrobe h2,.gift h2 { margin:17px 0 }
+.program-head .arrival { font: .85rem/1.55 var(--sans) }
 .program-head .arrival { color:#dbd9cb; margin:3px 0 17px }
 .program .eyebrow { color:#dfc69b }
 .text-link { display:inline-flex; align-items:center; gap:12px; min-height:44px; font:500 .86rem/1.4 var(--sans); text-decoration:underline; text-underline-offset:5px }
@@ -89,19 +89,9 @@ blockquote { font-size: clamp(1.8rem,4vw,3.6rem); line-height: 1.2; letter-spaci
 .gallery-track img { width: min(72vw,352px); height:clamp(225px,80vw,430px); flex:none; object-fit:cover; scroll-snap-align:start }
 .gallery-track img.landscape { width:min(88vw,505px); aspect-ratio:auto; object-position:center }
 .still { max-width:100%; height:auto }
-.reply { display:grid; gap:38px }
-.reply p:not(.eyebrow) { max-width:37ch }
-.reply h2 { font-size:clamp(2.5rem,5vw,4.4rem) }
-.action { display:inline-flex; gap:16px; align-items:center; justify-content:center; min-height:48px; padding:10px 20px; background:var(--ink); color:var(--paper); margin:20px 0 8px; font:500 .9rem/1.4 var(--sans) }
-.reply-note { color:var(--muted) }
-.rsvp-form { max-width:350px; margin-top:20px; font: .86rem/1.5 var(--sans) }
-.rsvp-form > label,.rsvp-form legend { display:block; margin-bottom:4px; font-weight:600 }
-.rsvp-form input[name="nombre"] { border:1px solid #aaa28f; padding:10px 12px; width:100%; min-height:44px; background:#fbf8f1; color:var(--ink); border-radius:2px; font:1rem var(--sans) }
-.rsvp-form fieldset { padding:0; border:0; margin:15px 0 0 }
-.rsvp-form fieldset label { display:inline-flex; align-items:center; min-height:44px; margin-right:12px; gap:5px }
-.rsvp-form input[type="radio"] { accent-color:var(--ink) }
-.rsvp-form .action { border:0; margin-top:5px }
-.gift { padding-top:30px; border-top:1px solid var(--rule) }
+.gift { text-align:center }
+.gift .ruled { justify-content:center }
+.gift .ruled::after { content:""; width:30px; height:1px; background:currentColor; opacity:.75 }
 .gift .text-link { margin-top:12px }
 footer { border-top:1px solid var(--rule); justify-content:center; padding-block:22px; font-style:italic }
 footer time { border-left:1px solid var(--rule); padding-left:1rem }
@@ -128,12 +118,11 @@ footer time { border-left:1px solid var(--rule); padding-left:1rem }
   .open-letter { flex-direction:row; gap:16px; margin:32px 0 0; font-size:.85rem }
   .envelope { width:96px; height:54px }
   .seal { width:29px; height:28px }
-  .family,.program,.reply { grid-template-columns:1fr 1fr }
+  .family,.program { grid-template-columns:1fr 1fr }
   .family { padding-top:35px }
   .family>div+div { border-left:1px solid var(--rule) }
-  .program,.reply { gap:7vw }
+  .program { gap:7vw }
   .swatches { grid-template-columns:repeat(8,minmax(0,1fr)) }
-  .gift { border-top:none; padding:0 0 0 4vw; border-left:1px solid var(--rule) }
 }
 @media (prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto }
