@@ -7,7 +7,8 @@
   </div>
 }
 @if (!opened()) {
-  <section #entrance class="entrance" [hidden]="!ready()" [class.unsealing]="opening()" aria-label="Sobre de la invitación">
+  <!-- Never display:none: iOS can fail to paint this fixed scroller when it is unhidden. The loading screen covers it instead. -->
+  <section #entrance class="entrance" [inert]="!ready()" [class.unsealing]="opening()" aria-label="Sobre de la invitación">
     <img class="botanical entry-stem" src="assets/herbario.svg" alt="">
     <img class="botanical entry-spray" src="assets/espigas.svg" alt="">
     <div class="stationery">
