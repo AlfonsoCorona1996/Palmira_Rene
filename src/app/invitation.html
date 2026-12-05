@@ -1,11 +1,11 @@
 @if (!opened()) {
-  <section class="entrance" [class.unsealing]="opening()" aria-label="Sobre de la invitación">
+  <section #entrance class="entrance" [class.unsealing]="opening()" aria-label="Sobre de la invitación">
     <img class="botanical entry-stem" src="assets/herbario.svg" alt="">
     <img class="botanical entry-spray" src="assets/espigas.svg" alt="">
     <div class="stationery">
       <p class="eyebrow entry-date"><time datetime="2026-12-20">20 · XII · 2026</time></p>
       <p class="address">Palmira <i>&amp;</i> René</p>
-      <button type="button" class="unseal" (click)="openEnvelope(cover)" aria-label="Romper el sello y abrir la invitación">
+      <button type="button" class="unseal" (click)="openEnvelope(entrance, cover)" aria-label="Romper el sello y abrir la invitación">
         <span class="envelope" aria-hidden="true">
           <span class="envelope-lining"></span>
           <span class="enclosed-card"><img src="assets/monograma.svg" alt=""></span>
@@ -50,7 +50,7 @@
       <figure class="cover-photo"><img src="assets/portada-760.webp" srcset="assets/portada-480.webp 480w, assets/portada-760.webp 760w, assets/portada-1067.webp 1067w" sizes="(min-width: 720px) 57vw, 100vw" width="1067" height="1600" fetchpriority="high" alt="Palmira y René en el campo, bajo un cielo azul abierto."></figure>
     </section>
     <section class="letter" id="carta" aria-labelledby="titulo-carta">
-      <div #piece class="letter-inner">
+      <div data-reveal="piece" class="letter-inner">
         <img class="engraving" src="assets/espigas.svg" alt="" width="128" height="88">
         <h2 class="eyebrow ruled" id="titulo-carta">Nuestra invitación</h2>
         <blockquote>“El destino nos encontró, el amor nos eligió y hoy queremos celebrar juntos el comienzo de nuestra historia para siempre.”</blockquote>
@@ -58,11 +58,11 @@
       </div>
     </section>
     <section class="kin section" aria-label="Nuestros papás y testigos">
-      <div #piece class="family-photos">
+      <div data-reveal="piece" class="family-photos">
         <img loading="lazy" src="assets/bajo-el-cielo-480.webp" alt="Palmira y René en el campo abierto." width="480" height="720">
         <img loading="lazy" src="assets/la-escalera-480.webp" alt="Palmira y René en la escalera, en blanco y negro." width="480" height="720">
       </div>
-      <div #piece class="family-sheet">
+      <div data-reveal="piece" class="family-sheet">
         <div class="family">
           <div><h2 class="eyebrow" id="familias">Nuestros papás</h2><ul><li>Juan Ramón Morales Ruvalcaba</li><li>Angélica Rolón González</li><li>Blanca Trejo Chávez</li></ul></div>
           <div><h2 class="eyebrow">Nuestros testigos</h2><ul><li>Andrea Marian López Trejo</li><li>Getsemaní Abigail Morales Rolón</li></ul></div>
@@ -71,20 +71,20 @@
     </section>
     <section class="venue section" id="lugar" aria-labelledby="titulo-lugar">
       <img class="backdrop" src="assets/al-atardecer-480.webp" srcset="assets/al-atardecer-480.webp 480w, assets/al-atardecer-960.webp 960w" sizes="100vw" loading="lazy" alt="">
-      <div #piece class="program-head">
+      <div data-reveal="piece" class="program-head">
         <p class="eyebrow ruled">La celebración</p>
         <h2 id="titulo-lugar">La Floresta<br><em>Eventos</em></h2>
         <p>Domingo, 20 de diciembre</p>
         <p class="arrival">Les esperamos a las 5 de la tarde.</p>
-        <a class="text-link venue-link" href="https://www.google.com/maps/search/?api=1&amp;query=La+Floresta+Eventos" target="_blank" rel="noopener">Buscar el lugar en Maps <svg class="ui-icon" aria-hidden="true"><use href="assets/iconos.svg#enlace"/></svg></a>
+        <a class="text-link venue-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=La+Floresta+Eventos&amp;destination_place_id=ChIJnZq-IyJVL4QRJ0NMgSG1yvA&amp;travelmode=driving&amp;dir_action=navigate" target="_blank" rel="noopener">Cómo llegar <svg class="ui-icon" aria-hidden="true"><use href="assets/iconos.svg#enlace"/></svg></a>
       </div>
     </section>
     <section class="program section" id="programa" aria-labelledby="titulo-programa">
       <img class="botanical timeline-stem" src="assets/herbario.svg" alt="" loading="lazy">
-      <div class="schedule"><h2 #piece id="titulo-programa">El <em>itinerario</em></h2>
+      <div class="schedule"><h2 data-reveal="piece" id="titulo-programa">El <em>itinerario</em></h2>
         <ol>
-          @for (item of program; track item.icon; let i = $index) {
-            <li #moment [style.--delay]="(i % 7) * 65 + 'ms'">
+          @for (item of program; track item.icon) {
+            <li data-reveal="moment">
               <svg class="event-icon" aria-hidden="true"><use [attr.href]="'assets/iconos.svg#' + item.icon"/></svg>
               <time [attr.datetime]="item.dateTime">{{ item.time }}</time>
               <span class="event-name">{{ item.title }} @if (item.note) { <small>{{ item.note }}</small> }</span>
@@ -95,14 +95,14 @@
     </section>
     <section class="wardrobe section" id="vestimenta" aria-labelledby="colores">
       <p class="eyebrow ruled">Vestimenta</p>
-      <h2 #piece id="colores">Colores para <em>acompañarnos</em></h2>
-      <ul #piece class="swatches">
+      <h2 data-reveal="piece" id="colores">Colores para <em>acompañarnos</em></h2>
+      <ul data-reveal="piece" class="swatches">
         <li style="--tone:#183451"><i></i>Azul Riviera</li><li style="--tone:#898b35"><i></i>Oliva</li><li style="--tone:#899063"><i></i>Musgo</li><li style="--tone:#79597e"><i></i>Morado</li><li style="--tone:#50324a"><i></i>Ciruela</li><li style="--tone:#db8925"><i></i>Ámbar</li><li style="--tone:#c45a30"><i></i>Terracota</li><li style="--tone:#724b38"><i></i>Cacao</li>
       </ul>
       <p class="reserved">Les pedimos evitar el rojo, el blanco y los tonos pastel que puedan confundirse con blanco.</p>
     </section>
     <section class="gallery section" aria-labelledby="album">
-      <div #piece class="gallery-title">
+      <div data-reveal="piece" class="gallery-title">
         <h2 id="album">Nuestro <em>álbum</em></h2>
         <div class="gallery-controls">
           <button type="button" (click)="stepPhoto(-1)" [disabled]="atStart()" aria-label="Fotos anteriores"><svg class="ui-icon" aria-hidden="true"><use href="assets/iconos.svg#anterior"/></svg></button>
@@ -120,7 +120,7 @@
     </section>
     <section class="gift section" id="regalos" aria-labelledby="mesa">
       <img class="backdrop" src="assets/las-copas-480.webp" srcset="assets/las-copas-480.webp 480w, assets/las-copas-960.webp 960w" sizes="100vw" loading="lazy" alt="">
-      <div #piece class="gift-card"><img class="engraving" src="assets/espigas.svg" width="94" height="65" alt="">
+      <div data-reveal="piece" class="gift-card"><img class="engraving" src="assets/espigas.svg" width="94" height="65" alt="">
       <h2 id="mesa">Mesa de <em>regalos</em></h2>
       <p>Si desean hacernos un regalo, aquí encontrarán nuestra mesa.</p>
       <a class="text-link" href="https://www.amazon.com.mx/wedding/share/renepalmiraboda" target="_blank" rel="noopener">Ver mesa en Amazon <svg class="ui-icon" aria-hidden="true"><use href="assets/iconos.svg#enlace"/></svg></a></div>

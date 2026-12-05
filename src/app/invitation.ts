@@ -1,4 +1,4 @@
-import { afterNextRender, Component, computed, DestroyRef, ElementRef, inject, signal, viewChild, viewChildren } from '@angular/core';
+import { afterNextRender, Component, computed, DestroyRef, ElementRef, inject, Injector, signal, viewChild } from '@angular/core';
 import { album } from './album';
 
 const weddingStart = Date.parse('2026-12-20T17:00:00-06:00');
@@ -37,8 +37,7 @@ export class Invitation {
   readonly atEnd = signal(false);
 
   private readonly track = viewChild.required<ElementRef<HTMLElement>>('track');
-  private readonly moments = viewChildren<ElementRef<HTMLElement>>('moment');
-  private readonly pieces = viewChildren<ElementRef<HTMLElement>>('piece');
+  private readonly injector = inject(Injector);
   private readonly destroyRef = inject(DestroyRef);
   private readonly reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -51,25 +50,6 @@ export class Invitation {
         }, 1000);
         this.destroyRef.onDestroy(() => window.clearInterval(clock));
       }
-      if ('IntersectionObserver' in window && !this.reducedMotion.matches) {
-        const reveal = new IntersectionObserver(entries => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('revealed');
-              reveal.unobserve(entry.target);
-            }
-          }
-        }, { threshold: 0.06 });
-        for (const item of this.moments()) {
-          item.nativeElement.classList.add('waiting');
-          reveal.observe(item.nativeElement);
-        }
-        for (const piece of this.pieces()) {
-          piece.nativeElement.classList.add('piece-waiting');
-          reveal.observe(piece.nativeElement);
-        }
-        this.destroyRef.onDestroy(() => reveal.disconnect());
-      }
       const observer = new ResizeObserver(() => this.updateControls());
       observer.observe(this.track().nativeElement);
       this.destroyRef.onDestroy(() => observer.disconnect());
@@ -81,18 +61,48 @@ export class Invitation {
     return Math.max(0, Math.ceil((weddingStart - Date.now()) / 1000));
   }
 
-  openEnvelope(cover: HTMLElement): void {
+  openEnvelope(entrance: HTMLElement, cover: HTMLElement): void {
     if (this.opening()) return;
     this.opening.set(true);
-    window.setTimeout(() => {
+
+    afterNextRender(async () => {
+      // The exit animation finishes after the flap and the card. Reduced motion has no wait.
+      await Promise.allSettled(entrance.getAnimations().map(animation => animation.finished));
+      if (this.destroyRef.destroyed) return;
+
+      if (location.hash) {
+        const url = new URL(location.href);
+        url.hash = '';
+        history.replaceState(history.state, '', url);
+      }
       this.opened.set(true);
-      requestAnimationFrame(() => {
-        const target = document.getElementById(location.hash.slice(1)) ?? cover;
-        target.scrollIntoView({ behavior: 'instant' });
-        if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
-        target.focus({ preventScroll: true });
-      });
-    }, this.reducedMotion.matches ? 0 : 1050);
+      afterNextRender(() => {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        cover.focus({ preventScroll: true });
+        this.observeReveals();
+      }, { injector: this.injector });
+    }, { injector: this.injector });
+  }
+
+  private observeReveals(): void {
+    // Browsers with view timelines tie opacity and position directly to scroll progress.
+    if (this.reducedMotion.matches ||
+        CSS.supports('(animation-timeline: view()) and (animation-range: entry 0% entry 75%)') ||
+        !('IntersectionObserver' in window)) return;
+
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.intersectionRatio >= 0.15) {
+          entry.target.classList.remove('reveal-pending');
+          observer.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.15 });
+    document.querySelectorAll('[data-reveal]').forEach(element => {
+      element.classList.add('reveal-pending');
+      observer.observe(element);
+    });
+    this.destroyRef.onDestroy(() => observer.disconnect());
   }
 
   updateControls(): void {
