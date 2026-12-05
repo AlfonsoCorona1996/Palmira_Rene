@@ -21,6 +21,9 @@ const program = [
 export class Invitation {
   readonly album = album;
   readonly program = program;
+  readonly ready = signal(false);
+  readonly slowLoad = signal(false);
+  readonly loadFailed = signal(false);
   readonly opened = signal(false);
   readonly opening = signal(false);
   readonly remaining = signal(this.secondsUntilWedding());
@@ -37,12 +40,14 @@ export class Invitation {
   readonly atEnd = signal(false);
 
   private readonly track = viewChild.required<ElementRef<HTMLElement>>('track');
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly injector = inject(Injector);
   private readonly destroyRef = inject(DestroyRef);
   private readonly reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   constructor() {
     afterNextRender(() => {
+      void this.prepareInvitation();
       if (this.remaining() > 0) {
         const clock = window.setInterval(() => {
           this.remaining.set(this.secondsUntilWedding());
@@ -54,6 +59,39 @@ export class Invitation {
       observer.observe(this.track().nativeElement);
       this.destroyRef.onDestroy(() => observer.disconnect());
       this.updateControls();
+    });
+  }
+
+  private async prepareInvitation(): Promise<void> {
+    const slowTimer = window.setTimeout(() => this.slowLoad.set(true), 15000);
+    this.destroyRef.onDestroy(() => window.clearTimeout(slowTimer));
+    // Use the rendered images so the browser chooses the same srcset as the invitation.
+    const images = Array.from(this.host.nativeElement.querySelectorAll('img'));
+    for (const src of ['assets/papel.webp', 'assets/iconos.svg']) {
+      const image = new Image();
+      image.src = src;
+      images.push(image);
+    }
+    const loaded = await Promise.all(images.map(image => this.waitForImage(image)));
+    window.clearTimeout(slowTimer);
+    if (this.destroyRef.destroyed || this.ready()) return;
+    if (loaded.every(Boolean)) {
+      this.ready.set(true);
+    } else {
+      this.loadFailed.set(true);
+    }
+  }
+
+  private waitForImage(image: HTMLImageElement): Promise<boolean> {
+    if (image.complete) return Promise.resolve(image.naturalWidth > 0);
+    return new Promise(resolve => {
+      const finish = () => {
+        image.removeEventListener('load', finish);
+        image.removeEventListener('error', finish);
+        resolve(image.naturalWidth > 0);
+      };
+      image.addEventListener('load', finish);
+      image.addEventListener('error', finish);
     });
   }
 

@@ -1,5 +1,13 @@
+@if (!ready()) {
+  <div class="loading-screen">
+    <p class="loading-label" role="status">{{ loadFailed() ? 'Algunas imágenes no pudieron cargarse.' : 'Cargando la invitación…' }}</p>
+    @if (slowLoad() || loadFailed()) {
+      <button class="loading-continue" type="button" (click)="ready.set(true)">Continuar con lo disponible</button>
+    }
+  </div>
+}
 @if (!opened()) {
-  <section #entrance class="entrance" [class.unsealing]="opening()" aria-label="Sobre de la invitación">
+  <section #entrance class="entrance" [hidden]="!ready()" [class.unsealing]="opening()" aria-label="Sobre de la invitación">
     <img class="botanical entry-stem" src="assets/herbario.svg" alt="">
     <img class="botanical entry-spray" src="assets/espigas.svg" alt="">
     <div class="stationery">
@@ -59,8 +67,8 @@
     </section>
     <section class="kin section" aria-label="Nuestros papás y testigos">
       <div data-reveal="piece" class="family-photos">
-        <img loading="lazy" src="assets/bajo-el-cielo-480.webp" alt="Palmira y René en el campo abierto." width="480" height="720">
-        <img loading="lazy" src="assets/la-escalera-480.webp" alt="Palmira y René en la escalera, en blanco y negro." width="480" height="720">
+        <img src="assets/bajo-el-cielo-480.webp" alt="Palmira y René en el campo abierto." width="480" height="720">
+        <img src="assets/la-escalera-480.webp" alt="Palmira y René en la escalera, en blanco y negro." width="480" height="720">
       </div>
       <div data-reveal="piece" class="family-sheet">
         <div class="family">
@@ -70,7 +78,7 @@
       </div>
     </section>
     <section class="venue section" id="lugar" aria-labelledby="titulo-lugar">
-      <img class="backdrop" src="assets/al-atardecer-480.webp" srcset="assets/al-atardecer-480.webp 480w, assets/al-atardecer-960.webp 960w" sizes="100vw" loading="lazy" alt="">
+      <img class="backdrop" src="assets/al-atardecer-480.webp" srcset="assets/al-atardecer-480.webp 480w, assets/al-atardecer-960.webp 960w" sizes="100vw" alt="">
       <div data-reveal="piece" class="program-head">
         <p class="eyebrow ruled">La celebración</p>
         <h2 id="titulo-lugar">La Floresta<br><em>Eventos</em></h2>
@@ -80,7 +88,7 @@
       </div>
     </section>
     <section class="program section" id="programa" aria-labelledby="titulo-programa">
-      <img class="botanical timeline-stem" src="assets/herbario.svg" alt="" loading="lazy">
+      <img class="botanical timeline-stem" src="assets/herbario.svg" alt="">
       <div class="schedule"><h2 data-reveal="piece" id="titulo-programa">El <em>itinerario</em></h2>
         <ol>
           @for (item of program; track item.icon) {
@@ -112,14 +120,14 @@
       <div #track class="gallery-track" tabindex="0" (scroll)="updateControls()" aria-label="Fotografías de Palmira y René">
         @for (photo of album; track photo.file) {
           <img [class.landscape]="photo.landscape" [alt]="photo.alt" width="480" [height]="photo.landscape ? 320 : 720"
-            loading="lazy" decoding="async" [attr.sizes]="photo.landscape ? '(min-width:720px) 505px, 88vw' : '(min-width:720px) 352px, 72vw'"
+            decoding="async" [attr.sizes]="photo.landscape ? '(min-width:720px) 505px, 88vw' : '(min-width:720px) 352px, 72vw'"
             [attr.srcset]="'assets/' + photo.file + '-480.webp 480w, assets/' + photo.file + '-960.webp 960w'"
             [src]="'assets/' + photo.file + '-480.webp'">
         }
       </div>
     </section>
     <section class="gift section" id="regalos" aria-labelledby="mesa">
-      <img class="backdrop" src="assets/las-copas-480.webp" srcset="assets/las-copas-480.webp 480w, assets/las-copas-960.webp 960w" sizes="100vw" loading="lazy" alt="">
+      <img class="backdrop" src="assets/las-copas-480.webp" srcset="assets/las-copas-480.webp 480w, assets/las-copas-960.webp 960w" sizes="100vw" alt="">
       <div data-reveal="piece" class="gift-card"><img class="engraving" src="assets/espigas.svg" width="94" height="65" alt="">
       <h2 id="mesa">Mesa de <em>regalos</em></h2>
       <p>Si desean hacernos un regalo, aquí encontrarán nuestra mesa.</p>
