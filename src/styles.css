@@ -31,7 +31,8 @@ a:hover {text-decoration:underline;text-underline-offset:.25em}
 .ui-icon,.event-icon {fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.4;display:inline-block}
 .ui-icon {width:18px;height:18px}
 .entrance {
-  position:fixed;inset:0;isolation:isolate;display:grid;place-items:safe center;overflow:auto;overscroll-behavior:contain;padding:30px 16px;
+  /* In the page flow, not a fixed scroller: iOS WebKit can skip painting a fixed overflow:auto layer that starts hidden. */
+  position:relative;isolation:isolate;display:grid;place-items:safe center;overflow:hidden;padding:30px 16px;
   background:radial-gradient(ellipse at 24% 18%,#fffaeb 0,transparent 57%),linear-gradient(140deg,#e0d3b9 0%,#eae0ca 53%,#cfc0a4 100%);
 }
 .entrance::before,.envelope-front::after,.gift-card::after {
