@@ -134,6 +134,32 @@
       <p>Si desean hacernos un regalo, aquí encontrarán nuestra mesa.</p>
       <a class="text-link" href="https://www.amazon.com.mx/wedding/share/renepalmiraboda" target="_blank" rel="noopener">Ver mesa en Amazon <svg class="ui-icon" aria-hidden="true"><use href="assets/iconos.svg#enlace"/></svg></a></div>
     </section>
+    <section class="passes section" id="pases" aria-labelledby="pass-title">
+      <div class="pass-card" data-reveal="piece">
+        <div class="pass-face">
+          <img class="pass-monogram" src="assets/monograma.svg" width="56" height="48" alt="">
+          <h2 id="pass-title" class="eyebrow">Pase de entrada</h2>
+          @let pass = guestPass();
+          @switch (pass.status) {
+            @case ('personal') { <p class="guest-name">{{ pass.name }}</p> }
+            @case ('general') { <p class="pass-note">Abre tu enlace personal para ver a nombre de quién está la invitación y cuántos pases incluye.</p> }
+            @case ('missing') { <p class="pass-note">No encontramos este pase. Revisa el enlace que te compartieron Palmira y René.</p> }
+            @case ('loading') { <p class="pass-note" role="status">Cargando tu pase…</p> }
+            @case ('error') {
+              <p class="pass-note" role="status">No pudimos consultar tu pase.</p>
+              <button class="text-link pass-retry" type="button" (click)="loadGuestPass()">Volver a intentar</button>
+            }
+          }
+        </div>
+        <div class="pass-stub">
+          @if (pass.status === 'personal') {
+            <strong>{{ pass.passes }}</strong>
+            <span class="eyebrow">{{ pass.passes === 1 ? 'Pase' : 'Pases' }}</span>
+          }
+          <time datetime="2026-12-20">20 · DIC · 2026</time>
+        </div>
+      </div>
+    </section>
   </main>
   <footer><img src="assets/monograma.svg" width="44" height="38" alt=""><span>Palmira &amp; René</span><time datetime="2026-12-20">20 · DIC · 2026</time></footer>
 </div>

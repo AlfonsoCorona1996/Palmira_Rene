@@ -1,5 +1,6 @@
 import { afterNextRender, Component, computed, DestroyRef, ElementRef, inject, Injector, signal, viewChild } from '@angular/core';
 import { album } from './album';
+import { GuestPass, readGuestPass } from './guest-pass';
 
 const weddingStart = Date.parse('2026-12-20T17:00:00-06:00');
 
@@ -24,6 +25,7 @@ export class Invitation {
   readonly ready = signal(false);
   readonly slowLoad = signal(false);
   readonly loadFailed = signal(false);
+  readonly guestPass = signal<GuestPass>({ status: 'loading' });
   readonly opened = signal(false);
   readonly opening = signal(false);
   readonly remaining = signal(this.secondsUntilWedding());
@@ -72,13 +74,28 @@ export class Invitation {
       image.src = src;
       images.push(image);
     }
-    const loaded = await Promise.all(images.map(image => this.waitForImage(image)));
+    const [loaded] = await Promise.all([
+      Promise.all(images.map(image => this.waitForImage(image))),
+      this.loadGuestPass()
+    ]);
     window.clearTimeout(slowTimer);
     if (this.destroyRef.destroyed || this.ready()) return;
     if (loaded.every(Boolean)) {
       this.ready.set(true);
     } else {
       this.loadFailed.set(true);
+    }
+  }
+
+  async loadGuestPass(): Promise<void> {
+    this.guestPass.set({ status: 'loading' });
+    const request = new AbortController();
+    const timeout = window.setTimeout(() => request.abort(), 8000);
+    try {
+      const pass = await readGuestPass(location.pathname, request.signal);
+      if (!this.destroyRef.destroyed) this.guestPass.set(pass);
+    } finally {
+      window.clearTimeout(timeout);
     }
   }
 

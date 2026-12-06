@@ -154,6 +154,23 @@ blockquote {font-size:clamp(1.46rem,3.6vw,3.05rem);line-height:1.23;letter-spaci
 .gift-card {position:relative;isolation:isolate;margin-top:auto;color:var(--ink);width:min(100%,460px);padding:clamp(25px,5vw,65px);background:#f3eada;border:1px solid #dbcbb0;outline:1px solid #f2e9d9aa;outline-offset:5px;box-shadow:0 10px 40px #24180938}
 .gift-card::after {z-index:-1}
 .gift-card .text-link {margin-top:15px}
+.passes {display:grid;place-items:center;background:var(--grain),#344f50;background-blend-mode:multiply}
+.pass-card {position:relative;display:grid;width:min(100%,730px);text-align:center;color:var(--ink);background:var(--grain),var(--paper);background-blend-mode:multiply;outline:1px solid #d4bb8b;outline-offset:5px;box-shadow:0 14px 35px #142e3450}
+.pass-face,.pass-stub {display:grid;align-content:center;justify-items:center;min-width:0}
+.pass-face {padding:clamp(24px,5vw,64px)}
+.pass-monogram {margin-bottom:12px}
+.pass-card h2.eyebrow {margin:0;color:var(--brass);font:600 .7rem/1.5 var(--sans);letter-spacing:.18em}
+.guest-name {margin:16px 0 4px;font:italic clamp(2rem,5vw,4.2rem)/1.08 var(--serif);letter-spacing:-.04em;overflow-wrap:anywhere}
+.pass-note {max-width:32ch;margin:16px auto 0;text-wrap:pretty}
+.pass-stub {padding:22px;border-top:1px dashed var(--rule)}
+.pass-stub strong {font:400 clamp(3.5rem,8vw,6rem)/1 var(--serif);color:var(--brass)}
+.pass-stub time {font:500 .68rem/1.5 var(--sans);letter-spacing:.18em}
+.pass-stub .eyebrow + time {margin-top:18px}
+.pass-retry {border:0;background:transparent}
+@media(min-width:620px) {
+  .pass-card {grid-template-columns:minmax(0,1fr) minmax(145px,.38fr)}
+  .pass-stub {border-top:0;border-left:1px dashed var(--rule)}
+}
 footer {display:flex;align-items:center;justify-content:center;gap:1rem;border-top:1px solid var(--rule);padding:22px 12px;font-style:italic}
 footer time {border-left:1px solid var(--rule);padding-left:1rem}
 .botanical {position:absolute;pointer-events:none;height:auto}
