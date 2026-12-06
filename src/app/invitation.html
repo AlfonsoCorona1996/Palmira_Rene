@@ -86,7 +86,6 @@
         <p>Domingo, 20 de diciembre</p>
         <p class="arrival">Les esperamos a las 5 de la tarde.</p>
         <a class="text-link venue-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=La+Floresta+Eventos&amp;destination_place_id=ChIJnZq-IyJVL4QRJ0NMgSG1yvA&amp;travelmode=driving&amp;dir_action=navigate" target="_blank" rel="noopener">Cómo llegar <svg class="ui-icon" aria-hidden="true"><use href="assets/iconos.svg#enlace"/></svg></a>
-        <p class="adults-note"><strong>NO NIÑOS</strong></p>
       </div>
     </section>
     <section class="program section" id="programa" aria-labelledby="titulo-programa">
@@ -110,7 +109,6 @@
         <li style="--tone:#183451"><i></i>Azul Riviera</li>
         <li style="--tone:#898b35"><i></i>Oliva</li>
         <li style="--tone:#899063"><i></i>Musgo</li>
-        <li style="--tone:#50324a"><i></i>Ciruela</li>
         <li style="--tone:#66253b"><i></i>Tinto</li>
         <li style="--tone:#b48b24"><i></i>Amarillo mostaza</li>
         <li style="--tone:#db8925"><i></i>Ámbar</li>
@@ -160,6 +158,7 @@
               <button class="text-link pass-retry" type="button" (click)="loadGuestPass()">Volver a intentar</button>
             }
           }
+          <p class="adults-note"><strong>NO NIÑOS</strong></p>
         </div>
         <div class="pass-stub">
           @if (pass.status === 'personal') {

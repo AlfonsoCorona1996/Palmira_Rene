@@ -123,8 +123,6 @@ blockquote {font-size:clamp(1.46rem,3.6vw,3.05rem);line-height:1.23;letter-spaci
 .venue::before {background:linear-gradient(0deg,#102321ee,transparent 84%)}
 .venue .eyebrow {color:#ead3a6}
 .program-head .arrival {font: .86rem/1.5 var(--sans);margin:2px 0}
-.adults-note {width:fit-content;margin:clamp(14px,3vh,30px) 0 0;padding-top:.4em;border-top:1px solid currentColor;color:#f4ce82;font:400 clamp(1.85rem,4vw,3rem)/1.1 var(--serif);letter-spacing:.1em}
-.adults-note strong {font-weight:inherit}
 .text-link {display:inline-flex;align-items:center;gap:11px;min-height:44px;font:500 .87rem/1.4 var(--sans);text-decoration:underline;text-underline-offset:5px}
 .program {background:var(--grain),#eee3cf;background-blend-mode:multiply;display:grid;align-content:center;overflow:clip}
 .schedule {max-width:760px;width:100%;margin:auto}
@@ -137,11 +135,11 @@ blockquote {font-size:clamp(1.46rem,3.6vw,3.05rem);line-height:1.23;letter-spaci
 .event-name {grid-column:3;grid-row:1;padding-left:8px;font-size:clamp(1.04rem,2vw,1.5rem);line-height:1.25}
 .schedule small {display:block;font:.73rem/1.5 var(--sans);color:var(--muted)}
 .wardrobe {text-align:center}
-.swatches {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,780px);align-self:center;margin:clamp(20px,4vh,44px) 0;gap:16px 8px}
+.swatches {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,780px);align-self:center;margin:clamp(20px,4vh,44px) 0;gap:16px 8px}
 .swatches li {font:.76rem/1.45 var(--sans)}
 .swatches small {display:block;color:var(--muted);font-size:.73rem}
-@media(max-width:719px) {
-  .swatches li:nth-last-child(2) {grid-column:2}
+@media(min-width:900px) {
+  .swatches {grid-template-columns:repeat(9,minmax(0,1fr))}
 }
 .swatches i::before {content:"";display:block;position:relative;top:6px;width:5px;height:5px;margin:auto;border-radius:50%;background:#ebe4d3;box-shadow:0 0 0 1px #9b815e,0 1px 1px 1px #0003}
 .swatches i {display:block;height:clamp(45px,9vh,84px);width:min(100%,72px);margin:0 auto 9px;background:repeating-linear-gradient(45deg,transparent 0 2px,#faf2db14 2px 3px),var(--tone);box-shadow:1px 3px 4px #3d38252b;clip-path:polygon(0 0,100% 0,100% 97%,90% 100%,80% 97%,70% 100%,60% 97%,50% 100%,40% 97%,30% 100%,20% 97%,10% 100%,0 97%)}
@@ -168,6 +166,8 @@ blockquote {font-size:clamp(1.46rem,3.6vw,3.05rem);line-height:1.23;letter-spaci
 .pass-card h2.eyebrow {margin:0;color:var(--brass);font:600 .7rem/1.5 var(--sans);letter-spacing:.18em}
 .guest-name {margin:16px 0 4px;font:italic clamp(2rem,5vw,4.2rem)/1.08 var(--serif);letter-spacing:-.04em;overflow-wrap:anywhere}
 .pass-note {max-width:32ch;margin:16px auto 0;text-wrap:pretty}
+.adults-note {margin:clamp(14px,3vh,30px) 0 0;padding-top:.4em;border-top:1px solid currentColor;color:#66253b;font:400 clamp(1.85rem,4vw,3rem)/1.1 var(--serif);letter-spacing:.1em}
+.adults-note strong {font-weight:inherit}
 .pass-stub {padding:22px;border-top:1px dashed var(--rule)}
 .pass-stub strong {font:400 clamp(3.5rem,8vw,6rem)/1 var(--serif);color:var(--brass)}
 .pass-stub time {font:500 .68rem/1.5 var(--sans);letter-spacing:.18em}
@@ -230,7 +230,6 @@ footer time {border-left:1px solid var(--rule);padding-left:1rem}
   .schedule ol::before {left:50%}
   .schedule li:nth-child(even) time {grid-column:3;text-align:left;padding-left:8px}
   .schedule li:nth-child(even) .event-name {grid-column:1;text-align:right;padding-right:8px}
-  .swatches {grid-template-columns:repeat(5,minmax(0,1fr))}
   .gift {align-items:flex-start}
   .gift-card {margin:0}
   .gift .backdrop {object-position:center 37%}
