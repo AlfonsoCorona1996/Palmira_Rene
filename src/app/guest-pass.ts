@@ -1,8 +1,10 @@
 export type GuestPass =
   | { status: 'general' | 'loading' | 'missing' | 'error' }
-  | { status: 'personal'; name: string; passes: number };
+  | { status: 'personal'; id: string; name: string; passes: number };
 
-const guestCollection = 'https://firestore.googleapis.com/v1/projects/invitaciones-web-treco/databases/(default)/documents/events/20_12_2026_Palmira_Rene_wedding/guests/';
+export const database = 'projects/invitaciones-web-treco/databases/(default)';
+export const eventDocument = database + '/documents/events/20_12_2026_Palmira_Rene_wedding';
+const guestCollection = 'https://firestore.googleapis.com/v1/' + eventDocument + '/guests/';
 
 /** The creator publishes one name-based path per guest or family. */
 export async function readGuestPass(path: string, signal: AbortSignal): Promise<GuestPass> {
@@ -21,7 +23,7 @@ export async function readGuestPass(path: string, signal: AbortSignal): Promise<
     const raw = fields?.pases?.stringValue ?? fields?.pases?.integerValue;
     if (typeof name !== 'string' || !name.trim() || typeof raw !== 'string' ||
         !/^\d+$/.test(raw) || !Number.isSafeInteger(Number(raw))) return { status: 'error' };
-    return { status: 'personal', name: name.trim(), passes: Number(raw) };
+    return { status: 'personal', id: match[1], name: name.trim(), passes: Number(raw) };
   } catch {
     return { status: 'error' };
   }

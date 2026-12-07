@@ -1,6 +1,7 @@
 import { afterNextRender, Component, computed, DestroyRef, ElementRef, inject, Injector, signal, viewChild } from '@angular/core';
 import { album } from './album';
 import { GuestPass, readGuestPass } from './guest-pass';
+import { RsvpComponent } from './rsvp';
 
 const weddingStart = Date.parse('2026-12-20T17:00:00-06:00');
 
@@ -17,6 +18,7 @@ const program = [
 @Component({
   selector: 'app-root',
   standalone: true,
+  imports: [RsvpComponent],
   templateUrl: './invitation.html'
 })
 export class Invitation {

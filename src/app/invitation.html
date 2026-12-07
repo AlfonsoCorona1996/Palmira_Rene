@@ -109,6 +109,7 @@
         <li style="--tone:#183451"><i></i>Azul Riviera</li>
         <li style="--tone:#898b35"><i></i>Oliva</li>
         <li style="--tone:#899063"><i></i>Musgo</li>
+        <li style="--tone:#50324a"><i></i>Ciruela</li>
         <li style="--tone:#66253b"><i></i>Tinto</li>
         <li style="--tone:#b48b24"><i></i>Amarillo mostaza</li>
         <li style="--tone:#db8925"><i></i>Ámbar</li>
@@ -167,6 +168,24 @@
           }
           <time datetime="2026-12-20">20 · DIC · 2026</time>
         </div>
+      </div>
+    </section>
+    <section class="rsvp section" id="confirmacion" aria-labelledby="rsvp-title">
+      <div class="rsvp-sheet" data-reveal="piece">
+        <img class="engraving" src="assets/espigas.svg" alt="" width="94" height="65">
+        <h2 id="rsvp-title">Confirma tu <em>asistencia</em></h2>
+        @if (guestPass(); as invitation) {
+          @if (invitation.status === 'personal') {
+            <app-rsvp [pass]="invitation" />
+          } @else if (invitation.status === 'loading') {
+            <p role="status">Consultando tu pase…</p>
+          } @else if (invitation.status === 'error') {
+            <p>No pudimos consultar tu pase.</p>
+            <button type="button" class="text-link pass-retry" (click)="loadGuestPass()">Volver a intentar</button>
+          } @else {
+            <p>Abre el enlace personal que te compartimos para responder.</p>
+          }
+        }
       </div>
     </section>
   </main>
