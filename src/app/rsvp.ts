@@ -1,7 +1,6 @@
-import { Component, input, OnInit, signal } from '@angular/core';
+import { Component, computed, input, OnInit, signal } from '@angular/core';
 import { database, eventDocument, GuestPass } from './guest-pass';
 
-type Answer = 'attending' | 'declined';
 type PersonalPass = Extract<GuestPass, { status: 'personal' }>;
 const firestore = 'https://firestore.googleapis.com/v1/';
 
@@ -15,24 +14,20 @@ const firestore = 'https://firestore.googleapis.com/v1/';
       <p role="alert">{{ error() }}</p>
       <button class="text-link pass-retry" type="button" (click)="load()">Volver a consultar</button>
     } @else if (phase() === 'saved') {
-      <p role="status">{{ answer() === 'declined' ? 'Gracias por avisarnos que no podrás acompañarnos.' :
+      <p role="status">{{ count() === 0 ? 'Gracias por avisarnos que no podrás acompañarnos.' :
         'Asistencia confirmada para ' + count() + (count() === 1 ? ' persona.' : ' personas.') }}</p>
       <button type="button" class="text-link pass-retry" (click)="phase.set('editing')">Cambiar respuesta</button>
     } @else {
       <form class="rsvp-form" (submit)="$event.preventDefault(); save()">
-        <fieldset [disabled]="phase() === 'saving'">
-          <legend>¿Podrás acompañarnos?</legend>
-          <label><input type="radio" name="rsvp" required [checked]="answer() === 'attending'"
-            [disabled]="pass().passes < 1" (change)="answer.set('attending')"> Sí, asistiré</label>
-          <label><input type="radio" name="rsvp" required [checked]="answer() === 'declined'"
-            (change)="answer.set('declined')"> No podré asistir</label>
-        </fieldset>
-        @if (answer() === 'attending' && pass().passes > 1) {
-          <label>Asistentes (de {{ pass().passes }})
-            <input #places type="number" inputmode="numeric" min="1" [max]="pass().passes" step="1" required
-              [value]="count()" [disabled]="phase() === 'saving'" (input)="count.set(places.valueAsNumber)">
-          </label>
-        }
+        <label for="rsvp-count">¿Cuántas personas asistirán?</label>
+        <select #places id="rsvp-count" name="asistentes" required [disabled]="phase() === 'saving'"
+          (change)="count.set(places.value === '' ? null : +places.value)">
+          <option value="" disabled [selected]="count() === null">Selecciona una opción</option>
+          @for (n of options(); track n) {
+            <option [value]="n" [selected]="count() === n">{{ n }} {{ n === 1 ? 'persona' : 'personas' }}</option>
+          }
+          <option value="0" [selected]="count() === 0">No asistiré</option>
+        </select>
         @if (error()) { <p class="rsvp-error" role="alert">{{ error() }}</p> }
         <button type="submit" class="rsvp-submit" [disabled]="phase() === 'saving'">
           {{ phase() === 'saving' ? 'Guardando…' : 'Enviar respuesta' }}
@@ -43,8 +38,8 @@ const firestore = 'https://firestore.googleapis.com/v1/';
 })
 export class RsvpComponent implements OnInit {
   readonly pass = input.required<PersonalPass>();
-  readonly answer = signal<Answer | null>(null);
-  readonly count = signal(1);
+  readonly options = computed(() => Array.from({ length: this.pass().passes }, (_, i) => i + 1));
+  readonly count = signal<number | null>(null);
   readonly error = signal('');
   readonly phase = signal<'loading' | 'unavailable' | 'editing' | 'saving' | 'saved'>('loading');
   private version: string | null = null;
@@ -68,8 +63,7 @@ export class RsvpComponent implements OnInit {
       const status = doc?.fields?.rsvpStatus?.stringValue;
       const count = Number(doc?.fields?.attendingCount?.integerValue);
       const saved = status === 'declined' || (status === 'attending' && Number.isInteger(count) && count >= 1 && count <= this.pass().passes);
-      this.answer.set(saved ? status : null);
-      this.count.set(saved && status === 'attending' ? count : 1);
+      this.count.set(status === 'declined' ? 0 : saved ? count : null);
       this.phase.set(saved ? 'saved' : 'editing');
     } catch {
       this.error.set('No pudimos consultar tu respuesta. Inténtalo de nuevo.');
@@ -79,9 +73,9 @@ export class RsvpComponent implements OnInit {
 
   async save(): Promise<void> {
     if (this.phase() !== 'editing') return;
-    const answer = this.answer();
-    const count = answer === 'declined' ? 0 : this.count();
-    if (!answer || !Number.isInteger(count) || count > this.pass().passes || (answer === 'attending' && count < 1)) return;
+    const count = this.count();
+    if (count === null || !Number.isInteger(count) || count < 0 || count > this.pass().passes) return;
+    const answer = count === 0 ? 'declined' : 'attending';
     this.phase.set('saving');
     this.error.set('');
     try {
